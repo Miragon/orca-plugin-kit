@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/Miragon/orca-plugin-kit/compare/v2.1.0...v3.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* publish into Miragon/orca-modelers, the catalog's name again ([#12](https://github.com/Miragon/orca-plugin-kit/issues/12))
+
+### Bug Fixes
+
+* publish into Miragon/orca-modelers, the catalog's name again ([#12](https://github.com/Miragon/orca-plugin-kit/issues/12)) ([96ebc0f](https://github.com/Miragon/orca-plugin-kit/commit/96ebc0ff09c211bd6b8fdeab9803f27944d9621c))
+
 ## [2.1.0](https://github.com/Miragon/orca-plugin-kit/compare/v2.0.0...v2.1.0) (2026-11-13)
 
 
