@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/Miragon/orca-plugin-kit/compare/v3.0.0...v4.0.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* publish into Miragon/orca-plugins, the catalog's new name ([#15](https://github.com/Miragon/orca-plugin-kit/issues/15))
+
+### Bug Fixes
+
+* publish into Miragon/orca-plugins, the catalog's new name ([#15](https://github.com/Miragon/orca-plugin-kit/issues/15)) ([b05c7b2](https://github.com/Miragon/orca-plugin-kit/commit/b05c7b253db89f96e3af9a2c94cf0bddb0f9f3d2))
+
 ## [3.0.0](https://github.com/Miragon/orca-plugin-kit/compare/v2.1.0...v3.0.0) (2026-12-02)
 
 
