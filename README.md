@@ -60,7 +60,7 @@ If a publish fails, it closes its pull request in the catalog; run the job again
     client-id: ${{ vars.RELEASE_PLEASE_APP_CLIENT_ID }}
     private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
     owner: Miragon
-    repositories: orca-modelers
+    repositories: orca-plugins
 - uses: Miragon/orca-plugin-kit/actions/publish-plugin@<sha> # v3.0.0
   with:
     token: ${{ steps.app.outputs.token }}

@@ -1,14 +1,14 @@
 name: Publish Orca plugins
 description: >
-  Publishes the built plugins of one source release into Miragon/orca-modelers and lists them in its
+  Publishes the built plugins of one source release into Miragon/orca-plugins and lists them in its
   catalog, through two pull requests the release-please app squash-merges once validate passes:
-  first the bytes in plugins/, then the catalog. The rules come from Miragon/orca-modelers at main,
+  first the bytes in plugins/, then the catalog. The rules come from Miragon/orca-plugins at main,
   checked with the Orca release it pins in .orca-version. Run it once per release from a source
   repository's release job, with the release-please app's token. A failed publish closes its pull
   request; run the job again to retry.
 inputs:
   token:
-    description: An installation token of the release-please app with contents:write and pull-requests:write on Miragon/orca-modelers
+    description: An installation token of the release-please app with contents:write and pull-requests:write on Miragon/orca-plugins
     required: true
   plugins-dir:
     description: >
@@ -26,7 +26,7 @@ runs:
   steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        repository: Miragon/orca-modelers
+        repository: Miragon/orca-plugins
         ref: main
         token: ${{ inputs.token }}
         path: .orca-plugins
