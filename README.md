@@ -103,6 +103,12 @@ image if it has none, and it is built again when the image itself changes:
 How the actions and the image are built, tested and released is in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture. It builds on [Orca](https://orca.dev/) by [Stably](https://stably.ai/).
+
+Looking for more? See [our other tools](https://miragon.io/tools/).
+
 ## License
 
 [MIT](LICENSE) © Miragon
