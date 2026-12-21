@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/Miragon/orca-plugin-kit/compare/v4.0.0...v4.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **docker:** move Node 26 base image to 26.15.1 for CVE-2026-143945 ([#21](https://github.com/Miragon/orca-plugin-kit/issues/21)) ([24ad57a](https://github.com/Miragon/orca-plugin-kit/commit/24ad57a2e34bb45569bae79c8ec18d268df14629))
+
 ## [4.0.0](https://github.com/Miragon/orca-plugin-kit/compare/v3.0.0...v4.0.0) (2026-12-08)
 
 
