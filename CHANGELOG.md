@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/Miragon/orca-plugin-kit/compare/v4.0.1...v4.1.0) (2026-12-29)
+
+
+### Features
+
+* test publish-plugin with a dry run in every pull request ([#24](https://github.com/Miragon/orca-plugin-kit/issues/24)) ([7305b0b](https://github.com/Miragon/orca-plugin-kit/commit/7305b0b79734b75b035aa16ab125531b6069fc4a))
+
 ## [4.0.1](https://github.com/Miragon/orca-plugin-kit/compare/v4.0.0...v4.0.1) (2026-12-21)
 
 
