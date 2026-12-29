@@ -21,6 +21,16 @@ inputs:
   source-ref:
     description: The commit the bytes were built from
     required: true
+  dry-run:
+    description: >
+      "true" runs the checks and prints the pull requests a publish would open, without opening them;
+      a token with contents:read is enough
+    required: false
+    default: "false"
+outputs:
+  report:
+    description: The file holding what a dry run printed; empty for a real publish
+    value: ${{ steps.publish.outputs.report }}
 runs:
   using: composite
   steps:
@@ -41,7 +51,8 @@ runs:
         echo "version=$version" >> "$GITHUB_OUTPUT"
         echo "app=$RUNNER_TEMP/orca-$version/squashfs-root" >> "$GITHUB_OUTPUT"
 
-    - shell: bash
+    - id: publish
+      shell: bash
       working-directory: .orca-plugins
       env:
         GH_TOKEN: ${{ inputs.token }}
@@ -50,10 +61,29 @@ runs:
         PLUGINS_DIR: ${{ github.workspace }}/${{ inputs.plugins-dir }}
         SOURCE_REPO: ${{ inputs.source-repo }}
         SOURCE_REF: ${{ inputs.source-ref }}
+        DRY_RUN: ${{ inputs.dry-run }}
         WORKFLOW_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         RUN_KEY: ${{ github.run_id }}-${{ github.run_attempt }}
-      run: >
-        node scripts/publish-plugin.mjs
-        --plugins-dir "$PLUGINS_DIR"
-        --source-repo "$SOURCE_REPO"
-        --source-ref "$SOURCE_REF"
+      run: |
+        set -euo pipefail
+        publish() {
+          node scripts/publish-plugin.mjs \
+            --plugins-dir "$PLUGINS_DIR" \
+            --source-repo "$SOURCE_REPO" \
+            --source-ref "$SOURCE_REF" \
+            "$@"
+        }
+        case "$DRY_RUN" in
+          true)
+            report="$RUNNER_TEMP/publish-plugin-dry-run.txt"
+            publish --dry-run | tee "$report"
+            echo "report=$report" >> "$GITHUB_OUTPUT"
+            ;;
+          false)
+            publish
+            ;;
+          *)
+            echo "::error::publish-plugin needs dry-run true or false, not '$DRY_RUN'"
+            exit 1
+            ;;
+        esac

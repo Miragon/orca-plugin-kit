@@ -1,6 +1,7 @@
 name: Test
 
-# Installs Orca with setup-orca on each channel and runs it, and builds the image without pushing it.
+# Installs Orca with setup-orca on each channel and runs it, dry-runs publish-plugin against
+# Miragon/orca-plugins at main, and builds the image without pushing it.
 on:
   pull_request:
   push:
@@ -34,6 +35,38 @@ jobs:
         env:
           ORCA_APP: ${{ steps.orca.outputs.app }}
           VERSION: ${{ steps.orca.outputs.version }}
+      - name: Expect the floor of the fixture's engines.orca
+        if: matrix.channel == 'minimum'
+        run: test "$VERSION" = 1.4.252
+        env:
+          VERSION: ${{ steps.orca.outputs.version }}
+
+  publish-plugin:
+    name: publish-plugin (dry run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: publish
+        uses: ./actions/publish-plugin
+        with:
+          token: ${{ github.token }}
+          plugins-dir: test/fixtures/publish-plugin
+          # The script only accepts an id that sources.json in Miragon/orca-plugins lists for this repo;
+          # bpmn-modeler is the only plugin there whose repo publishes a single plugin.
+          source-repo: Miragon/bpmn-modeler
+          source-ref: ${{ github.sha }}
+          dry-run: true
+      - name: Expect a dry run that names this workflow run
+        run: |
+          set -euo pipefail
+          grep -F "dry run, nothing published: bpmn-modeler 0.0.0" "$REPORT"
+          grep -Fx "Run: $WORKFLOW_RUN" "$REPORT"
+        env:
+          REPORT: ${{ steps.publish.outputs.report }}
+          WORKFLOW_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
   image:
     runs-on: ubuntu-24.04
