@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 2,
+  "id": "bpmn-modeler",
+  "name": "Dry run fixture",
+  "version": "0.0.0",
+  "description": "Only for the dry run of publish-plugin; never published.",
+  "publisher": "miragon",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.252" },
+  "execution": "data"
+}

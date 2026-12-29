@@ -27,9 +27,21 @@ them. Moving any of these paths breaks every consumer's `uses:`, so it is a majo
 
 ## Testing
 
-`test.yml` runs `setup-orca` on the channels `minimum` (against
-[`test/fixtures/orca-plugin.json`](test/fixtures/orca-plugin.json)) and `latest`, on x64 and arm64
-runners, starts each Orca under xvfb, and builds the image of the newest Orca release without pushing it.
+`test.yml` runs on every pull request:
+
+- `setup-orca` on the channels `minimum` (against
+  [`test/fixtures/orca-plugin.json`](test/fixtures/orca-plugin.json)) and `latest`, on x64 and arm64
+  runners. It starts each Orca under xvfb, and `minimum` must install exactly the fixture's floor:
+  change `engines.orca` there and the version in `test.yml` together.
+- `publish-plugin` with `dry-run: true` on the plugin in
+  [`test/fixtures/publish-plugin/`](test/fixtures/publish-plugin), against the real
+  `scripts/publish-plugin.mjs` of Miragon/orca-plugins at `main`. A wrong path, option or environment
+  variable fails here instead of in a consumer's release. A change in Miragon/orca-plugins can turn
+  this job red too; it would break consumers the same way.
+- The image of the newest Orca release, built without pushing it.
+
+The dry run doesn't cover the token's rights, the release entry Orca computes, or opening and merging
+the pull requests in the catalog. Never call `publish-plugin` without `dry-run: true` in a test.
 
 ## Images
 
