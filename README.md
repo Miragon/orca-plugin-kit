@@ -26,9 +26,11 @@ Pick the Orca release by `version`, by `channel: latest`, or by `channel: minimu
 release your plugin's `engines.orca` accepts, read from `plugin-manifest`. Your test finds Orca in
 `ORCA_APP`:
 
+<!-- x-release-please-start-version -->
+
 ```yaml
 - id: orca
-  uses: Miragon/orca-plugin-kit/actions/setup-orca@<sha> # v2.0.0
+  uses: Miragon/orca-plugin-kit/actions/setup-orca@<sha> # v4.0.1
   with:
     channel: minimum
     plugin-manifest: apps/orca/orca-plugin.json
@@ -36,6 +38,8 @@ release your plugin's `engines.orca` accepts, read from `plugin-manifest`. Your 
   env:
     ORCA_APP: ${{ steps.orca.outputs.app }}
 ```
+
+<!-- x-release-please-end -->
 
 On your machine or for an agent, run the same test in the image, where `ORCA_APP` is already set and
 no Orca window takes the focus. Use `latest` or the Orca release your plugin needs:
@@ -51,7 +55,9 @@ Your repository must first be
 [listed as a source in the catalog](https://github.com/Miragon/orca-plugins/blob/main/CONTRIBUTING.md#adding-a-source-repository),
 which also describes the folder `plugins-dir` points to. Then call `publish-plugin` once per
 release, with every plugin of the release in that folder and a token of Miragon's release-please app.
-If a publish fails, it closes its pull request in the catalog; run the job again:
+If a publish fails, it closes its pull request in the catalog; run the job again.
+
+First create the token:
 
 ```yaml
 - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
@@ -61,13 +67,22 @@ If a publish fails, it closes its pull request in the catalog; run the job again
     private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
     owner: Miragon
     repositories: orca-plugins
-- uses: Miragon/orca-plugin-kit/actions/publish-plugin@<sha> # v3.0.0
+```
+
+Then publish with that token:
+
+<!-- x-release-please-start-version -->
+
+```yaml
+- uses: Miragon/orca-plugin-kit/actions/publish-plugin@<sha> # v4.0.1
   with:
     token: ${{ steps.app.outputs.token }}
     plugins-dir: orca-plugins
     source-repo: ${{ github.repository }}
     source-ref: ${{ github.sha }}
 ```
+
+<!-- x-release-please-end -->
 
 ## Stay up to date
 
