@@ -71,7 +71,9 @@ pins on every release.
 
 Commit messages follow Conventional Commits; `feat!` or `fix!` marks a major. release-please keeps
 a release pull request open; merging it tags `vX.Y.Z` and moves `vX` to the same commit. Only the
-release-please app creates `v*` tags.
+release-please app creates `v*` tags. The same pull request sets the new version in the examples of
+`README.md`: it replaces the first version in every line between `x-release-please-start-version` and
+`x-release-please-end`, so keep other versions, such as those of other actions, outside these blocks.
 
 `publish-plugin` follows the rules of Miragon/orca-plugins at `main`, whatever version is pinned:
 its version covers its inputs, not the catalog's checks.
